@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
-import parishHero from "./assets/Parish_Hero_Banner.png";
+import parishHeroMobile from "./assets/parish-banner-mobile.webp";
+import parishHeroDesktop from "./assets/parish-banner-desktop.webp";
+import parishHeroWide from "./assets/parish-banner-wide.webp";
+import "./ParishHome.css";
 import obanimiLogo from "./assets/ObanimiStudio_App_Brand_Logo.png";
 import hymns from "./data/hymns";
 import bibleLessons from "./data/biblelessons";
@@ -29,6 +32,13 @@ const getClosestLessonMonth = () => {
   return availableMonths[availableMonths.length - 1] || "All";
 };
 
+const parishAddress = "Millennium Hall, Church Street, Purton, Swindon SN5 4DT";
+const parishDirections = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(parishAddress);
+const parishShare = "https://wa.me/?text=" + encodeURIComponent(
+  "Sunday worship at The Light of Jesus Parish, 10:00 a.m. " +
+  parishAddress + "\nhttps://church.obanimistudio.com/#this-sunday"
+);
+
 function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [siteTheme, setSiteTheme] = useState("dark");
@@ -40,7 +50,7 @@ function App() {
     const timer = setTimeout(() => {
       const target = document.getElementById(sectionId);
       if (target) {
-        setActiveSection(sectionId);
+        setActiveSection(sectionId === "this-sunday" ? "home" : sectionId);
 
         if (sectionId === "lessons") {
           setSelectedLesson(null);
@@ -1470,22 +1480,6 @@ function App() {
           font-size: 13px;
         }
 
-        .parish-visual-header {
-          width: 100%;
-          background: #25104f;
-          border-bottom: 4px solid #d7a72a;
-          overflow: hidden;
-        }
-
-        .parish-hero-image {
-          display: block;
-          width: 100%;
-          height: auto;
-          max-height: 390px;
-          object-fit: cover;
-          object-position: center;
-        }
-
         .shepherd-strip {
           width: min(94%, 1060px);
           margin: 18px auto 8px;
@@ -1588,7 +1582,7 @@ function App() {
           box-shadow: 0 10px 28px rgba(69, 47, 91, 0.06);
         }
 
-        .parish-welcome h1 {
+        .parish-welcome h2 {
           margin: 0 0 8px;
           color: #3f1d73;
           font-size: clamp(27px, 4vw, 39px);
@@ -2417,12 +2411,29 @@ function App() {
         .parish-photo-grid a:focus-visible { outline: 3px solid #68449a; outline-offset: 5px; border-radius: 16px; }
       `}</style>
 
-      <header className="parish-visual-header">
-        <img
-          src={parishHero}
-          alt="Celestial Church of Christ — The Light of Jesus Parish, Purton, Swindon"
-          className="parish-hero-image"
-        />
+      <header className="parish-masthead">
+        <picture>
+          <source media="(max-width: 600px)" srcSet={parishHeroMobile} />
+          <img
+            src={parishHeroDesktop}
+            srcSet={`${parishHeroDesktop} 1600w, ${parishHeroWide} 2400w`}
+            sizes="100vw"
+            alt=""
+            width="1600"
+            height="600"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="parish-masthead-copy">
+          <p>Celestial Church of Christ</p>
+          <h1>The Light of Jesus Parish</h1>
+          <a href="#this-sunday" onClick={(event) => {
+            event.preventDefault();
+            setActiveSection("home");
+            window.history.replaceState(null, "", "#this-sunday");
+            document.getElementById("this-sunday")?.scrollIntoView({ block: "start" });
+          }}>Plan your Sunday visit</a>
+        </div>
       </header>
 
       <div className="shepherd-strip">
@@ -2488,6 +2499,17 @@ function App() {
       <main className="main-shell">
         <section id="home" className="section">
           <div className="hero-panel">
+            <section className="parish-sunday" id="this-sunday" aria-labelledby="sunday-title">
+              <h2 id="sunday-title">This Sunday</h2>
+              <p><strong>Sunday worship · 10:00 a.m.</strong></p>
+              <p>{parishAddress}</p>
+              <p>Visiting for the first time? You’re welcome to join us for worship, prayer and hymns.</p>
+              <div className="parish-sunday-actions">
+                <a href={parishDirections}>Get directions</a>
+                <a href={parishShare}>Share on WhatsApp</a>
+                <a href="#hymns" onClick={(event) => { event.preventDefault(); scrollToSection("hymns"); }}>Open hymn library</a>
+              </div>
+            </section>
             <div className="shepherd-welcome" aria-label="Welcome from our Shepherd">
               <figure className="shepherd-welcome-portrait">
                 {shepherdPortrait ? (
@@ -2510,7 +2532,7 @@ function App() {
             </div>
             <div className="parish-welcome">
               <div>
-                <h1>Welcome to The Light of Jesus Parish</h1>
+                <h2>Welcome to The Light of Jesus Parish</h2>
                 <p>
                   Your online platform for fellowship, learning,
                   worship and spiritual growth.
@@ -2523,32 +2545,9 @@ function App() {
               </div>
             </div>
 
-            <div className="practice-card">
-              <div className="practice-icon" aria-hidden="true">⛪</div>
-              <h2>Sunday Worship Service</h2>
-              <p>
-                Every Sunday at <strong>10:00 a.m.</strong>
-              </p>
-              <p style={{ marginTop: "8px", fontSize: "15px" }}>
-                Millennium Hall, Church Street, Purton, Swindon SN5 4DT
-              </p>
-              <button
-                style={{ ...secondaryButtonStyle, marginTop: "16px" }}
-                onClick={() =>
-                  window.open(
-                    "https://www.google.com/maps/search/?api=1&query=Millennium+Hall+Church+Street+Purton+Swindon+SN5+4DT",
-                    "_blank",
-                    "noopener,noreferrer"
-                  )
-                }
-              >
-                📍 Get Directions
-              </button>
-            </div>
-
             <div className="next-event-card">
               <div className="small-overline">
-                NEXT UPCOMING EVENT
+                SPECIAL PROGRAMMES
               </div>
 
               {nextUpcomingEvent ? (
@@ -2591,8 +2590,7 @@ function App() {
                 </>
               ) : (
                 <p>
-                  There are currently no upcoming
-                  events.
+                  Confirmed special services and events will be listed here.
                 </p>
               )}
             </div>
@@ -3101,7 +3099,7 @@ function App() {
             opens automatically on the current month,
             so the nearest lessons are shown first.
             You can still search or choose another
-            month below.
+            month below. The 2027 lessons will be added when the official calendar is available.
           </p>
 
           {selectedLesson ? (

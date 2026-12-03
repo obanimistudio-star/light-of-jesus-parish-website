@@ -1,0 +1,83 @@
+.parish-masthead {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: clamp(290px, 34vw, 440px);
+  overflow: hidden;
+  background: #18251e;
+  border-bottom: 3px solid #bc9a55;
+  color: #fff9ec;
+}
+.parish-masthead > picture,
+.parish-masthead > picture > img,
+.parish-masthead::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.parish-masthead > picture { z-index: -2; }
+.parish-masthead > picture > img { object-fit: cover; object-position: center 52%; }
+.parish-masthead::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #111c17f5 0%, #14221bd9 38%, #14221b30 87%);
+}
+.parish-masthead-copy {
+  width: min(1100px, 90%);
+  margin-inline: auto;
+  padding-block: 40px;
+}
+.parish-masthead-copy p {
+  margin: 0 0 16px;
+  color: #f4d59b;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.parish-masthead-copy h1 {
+  margin: 0;
+  max-width: 740px;
+  font: 600 clamp(2.3rem, 6.5vw, 5rem)/1.03 Georgia, serif;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.parish-masthead-copy a {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: #f2d69e;
+  color: #22291d;
+  font-weight: 700;
+  text-decoration: none;
+}
+.parish-sunday {
+  scroll-margin-top: 115px;
+  border: 1px solid #cbb583;
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 38px);
+  background: #fbf6ea;
+  color: #222e25;
+}
+.parish-sunday h2 { margin: 0 0 12px; font: 600 clamp(1.65rem, 4vw, 2.35rem)/1.15 Georgia, serif; }
+.parish-sunday p { margin: 9px 0; line-height: 1.55; }
+.parish-sunday-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.parish-sunday-actions a {
+  display: inline-block;
+  border: 1px solid #7c735b;
+  border-radius: 8px;
+  padding: 9px 13px;
+  color: #233329;
+  font-weight: 700;
+  text-decoration: none;
+}
+.parish-sunday-actions a:first-child { background: #273c30; color: #fff9ec; }
+.parish-sunday-actions a:hover, .parish-masthead-copy a:hover { text-decoration: underline; }
+.parish-sunday-actions a:focus-visible, .parish-masthead-copy a:focus-visible { outline: 3px solid #aa7028; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .parish-masthead { min-height: 310px; }
+  .parish-masthead::after { background: linear-gradient(90deg, #111c17ec, #14221b83); }
+}
