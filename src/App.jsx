@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import parishHero from "./assets/parish-original-banner.webp";
 import "./ParishHome.css";
+import shepherdPortrait from "./assets/shepherd-shina-akomolafe.webp";
 import obanimiLogo from "./assets/ObanimiStudio_App_Brand_Logo.png";
 import hymns from "./data/hymns";
 import bibleLessons from "./data/biblelessons";
@@ -12,7 +13,6 @@ import programmes from "./data/programmes";
 // Gallery entries: { id, src, alt, caption }. Use published image paths, not device-local files.
 const parishGallery = [];
 const parishWelcomeAddress = [];
-const shepherdPortrait = null;
 
 const getClosestLessonMonth = () => {
   const monthName = new Intl.DateTimeFormat("en-GB", {
@@ -2512,14 +2512,7 @@ function App() {
             </section>
             <div className="shepherd-welcome" aria-label="Welcome from our Shepherd">
               <figure className="shepherd-welcome-portrait">
-                {shepherdPortrait ? (
-                  <img src={shepherdPortrait} alt="VSE Shina Akomolafe, Shepherd in Charge" />
-                ) : (
-                  <div className="shepherd-portrait-frame" role="img" aria-label="Space reserved for the Shepherd’s photograph">
-                    <span aria-hidden="true">♰</span>
-                    <span>Shepherd’s photograph<br />coming soon</span>
-                  </div>
-                )}
+                <img src={shepherdPortrait} width="680" height="847" alt="VSE Shina Akomolafe, Shepherd in Charge" />
                 <figcaption><strong>VSE Shina Akomolafe</strong><br />Shepherd in Charge</figcaption>
               </figure>
               {parishWelcomeAddress.length > 0 ? (
