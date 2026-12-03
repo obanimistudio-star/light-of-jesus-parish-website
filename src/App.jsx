@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
-import parishHeroMobile from "./assets/parish-banner-mobile.webp";
-import parishHeroDesktop from "./assets/parish-banner-desktop.webp";
-import parishHeroWide from "./assets/parish-banner-wide.webp";
+import parishHero from "./assets/parish-original-banner.webp";
 import "./ParishHome.css";
 import obanimiLogo from "./assets/ObanimiStudio_App_Brand_Logo.png";
 import hymns from "./data/hymns";
@@ -1480,6 +1478,22 @@ function App() {
           font-size: 13px;
         }
 
+        .parish-visual-header {
+          width: 100%;
+          background: #25104f;
+          border-bottom: 4px solid #d7a72a;
+          overflow: hidden;
+        }
+
+        .parish-hero-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: 390px;
+          object-fit: cover;
+          object-position: center;
+        }
+
         .shepherd-strip {
           width: min(94%, 1060px);
           margin: 18px auto 8px;
@@ -1582,7 +1596,7 @@ function App() {
           box-shadow: 0 10px 28px rgba(69, 47, 91, 0.06);
         }
 
-        .parish-welcome h2 {
+        .parish-welcome h1 {
           margin: 0 0 8px;
           color: #3f1d73;
           font-size: clamp(27px, 4vw, 39px);
@@ -2411,29 +2425,15 @@ function App() {
         .parish-photo-grid a:focus-visible { outline: 3px solid #68449a; outline-offset: 5px; border-radius: 16px; }
       `}</style>
 
-      <header className="parish-masthead">
-        <picture>
-          <source media="(max-width: 600px)" srcSet={parishHeroMobile} />
-          <img
-            src={parishHeroDesktop}
-            srcSet={`${parishHeroDesktop} 1600w, ${parishHeroWide} 2400w`}
-            sizes="100vw"
-            alt=""
-            width="1600"
-            height="600"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="parish-masthead-copy">
-          <p>Celestial Church of Christ</p>
-          <h1>The Light of Jesus Parish</h1>
-          <a href="#this-sunday" onClick={(event) => {
-            event.preventDefault();
-            setActiveSection("home");
-            window.history.replaceState(null, "", "#this-sunday");
-            document.getElementById("this-sunday")?.scrollIntoView({ block: "start" });
-          }}>Plan your Sunday visit</a>
-        </div>
+      <header className="parish-visual-header">
+        <img
+          src={parishHero}
+          alt="Celestial Church of Christ — The Light of Jesus Parish, Purton, Swindon"
+          className="parish-hero-image"
+          width="1672"
+          height="390"
+          fetchPriority="high"
+        />
       </header>
 
       <div className="shepherd-strip">
@@ -2532,7 +2532,7 @@ function App() {
             </div>
             <div className="parish-welcome">
               <div>
-                <h2>Welcome to The Light of Jesus Parish</h2>
+                <h1>Welcome to The Light of Jesus Parish</h1>
                 <p>
                   Your online platform for fellowship, learning,
                   worship and spiritual growth.
