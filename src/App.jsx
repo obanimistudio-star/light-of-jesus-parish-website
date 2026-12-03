@@ -2406,12 +2406,15 @@ function App() {
         .parish-content-intro { margin-bottom: 24px; }
         .parish-message-copy p + p { margin-top: 16px; }
         .parish-message-copy + .parish-message-copy { margin-top: 24px; }
-        .shepherd-welcome { margin: 0 auto 36px; padding: 0; text-align: center; }
-        .shepherd-welcome-portrait { margin: 0 auto 20px; }
-        .shepherd-welcome-portrait img,
-        .shepherd-portrait-frame { width: min(220px, 100%); aspect-ratio: 4 / 5; margin: 0 auto; border: 3px solid #c59b39; border-radius: 18px; object-fit: cover; display: block; }
-        .shepherd-portrait-frame { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #f8f5fc; color: #51485d; font-size: 15px; line-height: 1.6; }
-        .shepherd-portrait-frame > span:first-child { font-size: 42px; color: #79591b; }
+        .shepherd-welcome { margin: clamp(24px, 4vw, 48px) auto 36px; text-align: center; }
+        .shepherd-welcome-portrait { width: min(100%, 600px); margin: 0 auto 20px; }
+        .shepherd-welcome-portrait img {
+          display: block;
+          width: 100%;
+          height: auto;
+          border-radius: 22px;
+          mask-image: radial-gradient(ellipse farthest-corner, #000 72%, transparent 100%);
+        }
         .shepherd-welcome-portrait figcaption { margin-top: 16px; line-height: 1.7; }
         .shepherd-welcome-message { max-width: 740px; margin: 0 auto; line-height: 1.8; white-space: pre-line; }
         .shepherd-welcome-message p + p { margin-top: 16px; }
@@ -2512,7 +2515,7 @@ function App() {
             </section>
             <div className="shepherd-welcome" aria-label="Welcome from our Shepherd">
               <figure className="shepherd-welcome-portrait">
-                <img src={shepherdPortrait} width="680" height="847" alt="VSE Shina Akomolafe, Shepherd in Charge" />
+                <img src={shepherdPortrait} width="912" height="1136" alt="VSE Shina Akomolafe, Shepherd in Charge" />
                 <figcaption><strong>VSE Shina Akomolafe</strong><br />Shepherd in Charge</figcaption>
               </figure>
               {parishWelcomeAddress.length > 0 ? (
