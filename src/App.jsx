@@ -4,30 +4,33 @@ import "./ParishHome.css";
 import shepherdPortrait from "./assets/shepherd-shina-akomolafe.webp";
 import obanimiLogo from "./assets/ObanimiStudio_App_Brand_Logo.png";
 import hymns from "./data/hymns";
-import bibleLessons from "./data/biblelessons";
+import bibleLessons2026 from "./data/biblelessons";
+import bibleLessons2027, { harvestReadings2027 } from "./data/biblelessons2027";
 import choirUpdates from "./data/choirUpdates";
 import events from "./data/events";
 import programmes from "./data/programmes";
+
+const bibleLessons = [...bibleLessons2026, ...bibleLessons2027];
+const lessonYears = [...new Set(bibleLessons.map((lesson) => lesson.year))].sort();
 
 // Add parish-approved content here when the photographs and messages are supplied.
 // Gallery entries: { id, src, alt, caption }. Use published image paths, not device-local files.
 const parishGallery = [];
 const parishWelcomeAddress = [];
 
-const getClosestLessonMonth = () => {
-  const monthName = new Intl.DateTimeFormat("en-GB", {
-    month: "long",
-  }).format(new Date());
+// Use the parish's UK calendar date, regardless of the device's time zone.
+const getClosestLessonYear = () => {
+  const currentYear = new Intl.DateTimeFormat("en-GB", { year: "numeric", timeZone: "Europe/London" }).format(new Date());
+  return lessonYears.includes(currentYear) ? currentYear : lessonYears[lessonYears.length - 1];
+};
 
-  const availableMonths = [
-    ...new Set(bibleLessons.map((lesson) => lesson.month)),
-  ];
-
-  if (availableMonths.includes(monthName)) {
-    return monthName;
-  }
-
-  return availableMonths[availableMonths.length - 1] || "All";
+const getClosestLessonMonth = (year = getClosestLessonYear()) => {
+  const now = new Date();
+  const currentYear = new Intl.DateTimeFormat("en-GB", { year: "numeric", timeZone: "Europe/London" }).format(now);
+  const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", timeZone: "Europe/London" }).format(now);
+  const availableMonths = [...new Set(bibleLessons.filter((lesson) => lesson.year === year).map((lesson) => lesson.month))];
+  if (year === currentYear && availableMonths.includes(monthName)) return monthName;
+  return (year > currentYear ? availableMonths[0] : availableMonths[availableMonths.length - 1]) || "All";
 };
 
 const parishAddress = "Millennium Hall, Church Street, Purton, Swindon SN5 4DT";
@@ -50,12 +53,6 @@ function App() {
       if (target) {
         setActiveSection(sectionId === "this-sunday" ? "home" : sectionId);
 
-        if (sectionId === "lessons") {
-          setSelectedLesson(null);
-          setLessonSearch("");
-          setLessonMonth(getClosestLessonMonth());
-        }
-
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }, 250);
@@ -77,6 +74,7 @@ function App() {
   // BIBLE LESSONS
   // =========================
   const [lessonSearch, setLessonSearch] = useState("");
+  const [lessonYear, setLessonYear] = useState(getClosestLessonYear);
   const [lessonMonth, setLessonMonth] = useState(() => getClosestLessonMonth());
   const [selectedLesson, setSelectedLesson] = useState(null);
 
@@ -127,6 +125,7 @@ function App() {
     if (sectionId === "lessons") {
       setSelectedLesson(null);
       setLessonSearch("");
+      setLessonYear(getClosestLessonYear());
       setLessonMonth(getClosestLessonMonth());
     }
 
@@ -274,14 +273,11 @@ function App() {
   // =========================
   // CCC BIBLE LESSONS
   // =========================
-  const lessonMonths = [
-    "All",
-    ...new Set(
-      bibleLessons.map((lesson) => lesson.month)
-    ),
-  ];
+  const yearLessons = bibleLessons.filter((lesson) => lesson.year === lessonYear);
+  const lessonMonths = ["All", ...new Set(yearLessons.map((lesson) => lesson.month))];
+  const selectedMonthTheme = yearLessons.find((lesson) => lesson.month === lessonMonth)?.monthlyTheme;
 
-  const filteredLessons = bibleLessons
+  const filteredLessons = yearLessons
     .filter((lesson) => {
       const search =
         lessonSearch.trim().toLowerCase();
@@ -295,6 +291,7 @@ function App() {
             item.service,
             item.lesson,
             item.scripture,
+            item.generalIdea,
           ]
             .filter(Boolean)
             .join(" ")
@@ -307,6 +304,8 @@ function App() {
         lesson.month,
         lesson.year,
         lesson.special,
+        lesson.weeklyTheme,
+        lesson.monthlyTheme,
         readingsText,
       ]
         .filter(Boolean)
@@ -344,6 +343,7 @@ function App() {
           key,
           service: item.service || "",
           time: item.time || "",
+          generalIdea: item.generalIdea || "",
           readings: [],
         };
 
@@ -768,6 +768,20 @@ function App() {
           grid-template-columns: 2fr 1fr;
           gap: 10px;
           margin-bottom: 21px;
+        }
+
+        .lesson-search-row {
+          grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .lesson-preview-idea {
+          display: block;
+          margin-top: 6px;
+        }
+
+        .harvest-readings {
+          text-align: left;
+          margin-bottom: 18px;
         }
 
         .list-card {
@@ -3086,17 +3100,17 @@ function App() {
           className="section"
         >
           <h2 style={sectionTitleStyle}>
-            📖 CCC Bible Lessons 2026
+            📖 CCC Bible Lessons {lessonYear}
           </h2>
 
           <p className="section-intro">
-            Celestial Church of Christ Bible Lessons
-            for January to December 2026. The page
-            opens automatically on the current month,
-            so the nearest lessons are shown first.
-            You can still search or choose another
-            month below. The 2027 lessons will be added when the official calendar is available.
+            Browse the 2026 and 2027 CCC Worldwide Bible Lessons by year, month, scripture or theme.
+            The current year's current month opens automatically.
           </p>
+
+          {lessonYear === "2027" && (
+            <p className="section-intro">The worldwide booklet's service times are shown. The Light of Jesus Parish Sunday worship starts at 10:00 AM; check parish announcements for local special-service times.</p>
+          )}
 
           {selectedLesson ? (
             <div className="lesson-detail">
@@ -3111,13 +3125,16 @@ function App() {
 
               <div className="lesson-detail-header">
                 <span className="small-badge">
-                  CCC BIBLE LESSONS • 2026
+                  CCC BIBLE LESSONS • {selectedLesson.year}
                 </span>
 
                 <h2>
                   {selectedLesson.displayDate}
                 </h2>
 
+                {selectedLesson.weeklyTheme && <p>Weekly theme: {selectedLesson.weeklyTheme}</p>}
+                {selectedLesson.monthlyTheme && <p>Monthly theme: {selectedLesson.monthlyTheme}</p>}
+                {selectedLesson.sourceNote && <p role="note">{selectedLesson.sourceNote}</p>}
                 {selectedLesson.special && (
                   <div className="lesson-special">
                     ✦ {selectedLesson.special}
@@ -3145,6 +3162,7 @@ function App() {
                     )}
                   </div>
 
+                  {group.generalIdea && <p><strong>{group.generalIdea}</strong></p>}
                   {group.readings.map(
                     (item, index) => (
                       <div
@@ -3166,10 +3184,11 @@ function App() {
             </div>
           ) : (
             <>
-              <div className="search-row">
+              <div className="search-row lesson-search-row">
                 <input
                   type="text"
-                  placeholder="Search date, scripture or service..."
+                  placeholder="Search date, scripture or theme..."
+                  aria-label="Search Bible lessons"
                   value={lessonSearch}
                   onChange={(e) =>
                     setLessonSearch(e.target.value)
@@ -3178,6 +3197,19 @@ function App() {
                 />
 
                 <select
+                  aria-label="Bible lesson year"
+                  value={lessonYear}
+                  onChange={(e) => {
+                    setLessonYear(e.target.value);
+                    setLessonMonth(getClosestLessonMonth(e.target.value));
+                    setLessonSearch("");
+                  }}
+                  className="modern-select"
+                >
+                  {lessonYears.map((year) => <option key={year} value={year}>{year}</option>)}
+                </select>
+                <select
+                  aria-label="Bible lesson month"
                   value={lessonMonth}
                   onChange={(e) =>
                     setLessonMonth(e.target.value)
@@ -3196,6 +3228,21 @@ function App() {
                   ))}
                 </select>
               </div>
+
+              {selectedMonthTheme && <p><strong>Monthly theme: {selectedMonthTheme}</strong></p>}
+              {lessonYear === "2027" && (
+                <>
+                  <details className="notice-card harvest-readings">
+                    <summary><strong>Harvest festival readings (2027)</strong></summary>
+                    <ol>
+                      {harvestReadings2027.map(([first, second], index) => (
+                        <li key={first}>{first} • {second}{index === 2 && <p>The source prints Exodus 34:27–24; the descending verse range needs parish confirmation.</p>}</li>
+                      ))}
+                    </ol>
+                  </details>
+                </>
+              )}
+              {filteredLessons.length === 0 && <p>No lessons found. Try another month or search term.</p>}
 
               {filteredLessons.map(
                 (lesson) => {
@@ -3230,6 +3277,8 @@ function App() {
                       <h3 className="lesson-date">
                         {lesson.displayDate}
                       </h3>
+                      {lesson.weeklyTheme && <p>Theme: {lesson.weeklyTheme}</p>}
+                      {lesson.sourceNote && <p role="note">{lesson.sourceNote}</p>}
 
                       <div className="lesson-preview">
                         {previewReadings.map(
@@ -3247,6 +3296,7 @@ function App() {
 
                               <span>
                                 📖 {item.scripture}
+                                {item.generalIdea && <span className="lesson-preview-idea">{item.generalIdea}</span>}
                               </span>
                             </div>
                           )
@@ -3848,3 +3898,4 @@ function App() {
 }
 
 export default App;
+
