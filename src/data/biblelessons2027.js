@@ -1,7 +1,8 @@
 // CCC Worldwide Bible Lessons 2027 — transcribed from the supplied calendar.
 // [date, published hour, first reading, second reading, general idea, weekly theme, monthly theme]
 // The calendar's French scripture abbreviations are expanded into English book names.
-// February's monthly heading is obscured; its weekly themes are preserved.
+// February monthly theme verified against the CCC USA Diocese 2027 Bible Lessons (PDF page 2).
+// Source: https://www.cccusadiocese.org/_files/ugd/badb23_06216113d4e941be999c4b925d560b82.pdf
 // 29 September is repeated at the start of October with the same scripture; combined once.
 const rows = [
   ["2027-01-01", "18", "Luke 2:34-38", "", "Blessing the year", "", "Acts of Love"],
@@ -24,23 +25,23 @@ const rows = [
   ["2027-01-29", "18", "Exodus 34:4-8", "", "Sense of kindness", "Mercy", "Acts of Love"],
   ["2027-01-31", "09", "Genesis 17:15-22", "Luke 10:30-37", "Characteristics", "Mercy", "Acts of Love"],
   ["2027-01-31", "18", "Titus 3:3-5", "", "Salvation by grace", "Mercy", "Acts of Love"],
-  ["2027-02-03", "18", "Romans 5:17-19", "", "Salvation for all", "Obedience", ""],
-  ["2027-02-04", "00", "Acts 5:25-32", "", "Obeying God", "Obedience", ""],
-  ["2027-02-05", "18", "Genesis 12:1-5", "", "Abraham's call", "Obedience", ""],
-  ["2027-02-07", "09", "Genesis 3:6-12", "Philippians 2:5-11", "Results", "Obedience", ""],
-  ["2027-02-07", "18", "Deuteronomy 28:1-3", "", "Blessings", "Obedience", ""],
-  ["2027-02-10", "18", "Job 22:20-23", "", "Key to peace", "Submission", ""],
-  ["2027-02-12", "18", "Luke 2:42-52", "", "Jesus' submission", "Submission", ""],
-  ["2027-02-14", "09", "Ruth 1:15-18", "James 4:5-10", "Voluntary", "Submission", ""],
-  ["2027-02-14", "18", "1 Samuel 2:12-18", "", "Insubordination", "Submission", ""],
-  ["2027-02-17", "18", "Proverbs 10:8-10", "", "Security force", "Integrity", ""],
-  ["2027-02-19", "18", "Job 2:1-10", "", "Staying firm", "Integrity", ""],
-  ["2027-02-21", "09", "Genesis 17:1-7", "Titus 2:6-10", "Pure conduct", "Integrity", ""],
-  ["2027-02-21", "18", "Matthew 23:25-28", "", "Hypocrisy", "Integrity", ""],
-  ["2027-02-24", "18", "Genesis 4:23-26", "", "Origin of prayer", "Prayer", ""],
-  ["2027-02-26", "18", "Luke 18:1-8", "", "Perseverance", "Prayer", ""],
-  ["2027-02-28", "09", "1 Kings 18:30-39", "Acts 4:23-31", "God answers", "Prayer", ""],
-  ["2027-02-28", "18", "1 Samuel 1:15-18", "", "Pouring out soul", "Prayer", ""],
+  ["2027-02-03", "18", "Romans 5:17-19", "", "Salvation for all", "Obedience", "Acts of Obedience"],
+  ["2027-02-04", "00", "Acts 5:25-32", "", "Obeying God", "Obedience", "Acts of Obedience"],
+  ["2027-02-05", "18", "Genesis 12:1-5", "", "Abraham's call", "Obedience", "Acts of Obedience"],
+  ["2027-02-07", "09", "Genesis 3:6-12", "Philippians 2:5-11", "Results", "Obedience", "Acts of Obedience"],
+  ["2027-02-07", "18", "Deuteronomy 28:1-3", "", "Blessings", "Obedience", "Acts of Obedience"],
+  ["2027-02-10", "18", "Job 22:20-23", "", "Key to peace", "Submission", "Acts of Obedience"],
+  ["2027-02-12", "18", "Luke 2:42-52", "", "Jesus' submission", "Submission", "Acts of Obedience"],
+  ["2027-02-14", "09", "Ruth 1:15-18", "James 4:5-10", "Voluntary", "Submission", "Acts of Obedience"],
+  ["2027-02-14", "18", "1 Samuel 2:12-18", "", "Insubordination", "Submission", "Acts of Obedience"],
+  ["2027-02-17", "18", "Proverbs 10:8-10", "", "Security force", "Integrity", "Acts of Obedience"],
+  ["2027-02-19", "18", "Job 2:1-10", "", "Staying firm", "Integrity", "Acts of Obedience"],
+  ["2027-02-21", "09", "Genesis 17:1-7", "Titus 2:6-10", "Pure conduct", "Integrity", "Acts of Obedience"],
+  ["2027-02-21", "18", "Matthew 23:25-28", "", "Hypocrisy", "Integrity", "Acts of Obedience"],
+  ["2027-02-24", "18", "Genesis 4:23-26", "", "Origin of prayer", "Prayer", "Acts of Obedience"],
+  ["2027-02-26", "18", "Luke 18:1-8", "", "Perseverance", "Prayer", "Acts of Obedience"],
+  ["2027-02-28", "09", "1 Kings 18:30-39", "Acts 4:23-31", "God answers", "Prayer", "Acts of Obedience"],
+  ["2027-02-28", "18", "1 Samuel 1:15-18", "", "Pouring out soul", "Prayer", "Acts of Obedience"],
   ["2027-03-03", "18", "Leviticus 15:19-24", "", "Purity", "Value of Blood", "The Blood of Jesus"],
   ["2027-03-04", "00", "Exodus 12:3-15", "", "Sign & Protection", "Value of Blood", "The Blood of Jesus"],
   ["2027-03-05", "18", "Exodus 24:1-10", "", "Blood of Covenant", "Value of Blood", "The Blood of Jesus"],
