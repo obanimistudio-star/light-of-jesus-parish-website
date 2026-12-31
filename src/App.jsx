@@ -3144,6 +3144,12 @@ function App() {
             The current year's current month opens automatically.
           </p>
 
+          {lessonYear === "2026" && upcomingEvents.some((event) => event.id === 5) && (
+            <p className="section-intro">
+              <strong>Local Crossover Service:</strong> Thursday 31 December begins at <strong>9:30 PM (UK time)</strong> at The Light of Jesus Parish. The 10 PM time in the worldwide Bible lesson booklet is unchanged.
+            </p>
+          )}
+
           {lessonYear === "2027" && (
             <p className="section-intro">The worldwide booklet's service times are shown. The Light of Jesus Parish Sunday worship starts at 10:00 AM; check parish announcements for local special-service times.</p>
           )}
