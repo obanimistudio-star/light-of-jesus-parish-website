@@ -359,18 +359,20 @@ function App() {
   // =========================
   // EVENTS
   // =========================
-  const getEventStatus = (event) => {
-    const eventDate = new Date(
-      `${event.date} ${event.time}`
-    );
+  const getEventDate = (event) =>
+    new Date(event.startsAt || `${event.date} ${event.time}`);
 
+  const getEventStatus = (event) => {
+    const eventDate = getEventDate(event);
     if (Number.isNaN(eventDate.getTime())) {
       return event.status || "Upcoming";
     }
 
-    return eventDate < new Date()
-      ? "Completed"
-      : "Upcoming";
+    const now = new Date();
+    if (event.displayUntil && now >= eventDate && now < new Date(event.displayUntil)) {
+      return "Current";
+    }
+    return eventDate < now ? "Completed" : "Upcoming";
   };
 
   const eventsWithStatus = events.map((event) => ({
@@ -381,12 +383,11 @@ function App() {
   const upcomingEvents = eventsWithStatus
     .filter(
       (event) =>
-        event.calculatedStatus === "Upcoming"
+        event.calculatedStatus === "Upcoming" || event.calculatedStatus === "Current"
     )
     .sort(
       (a, b) =>
-        new Date(`${a.date} ${a.time}`) -
-        new Date(`${b.date} ${b.time}`)
+        getEventDate(a) - getEventDate(b)
     );
 
   const completedEvents = eventsWithStatus
@@ -396,8 +397,7 @@ function App() {
     )
     .sort(
       (a, b) =>
-        new Date(`${b.date} ${b.time}`) -
-        new Date(`${a.date} ${a.time}`)
+        getEventDate(b) - getEventDate(a)
     );
 
   const nextUpcomingEvent =
@@ -461,6 +461,30 @@ function App() {
     lineHeight: "1.6",
   };
 
+  const renderEventFlyer = (event) => {
+    if (!event.flyer) return null;
+    const flyerUrl = import.meta.env.BASE_URL + event.flyer;
+    return (
+      <a
+        href={flyerUrl}
+        className="event-flyer"
+        target="_blank"
+        rel="noopener noreferrer"
+        style={{ display: "block", maxWidth: "480px", margin: "16px auto", textAlign: "center", color: colours.purple, fontWeight: 700 }}
+      >
+        <img
+          src={flyerUrl}
+          alt={event.flyerAlt}
+          loading="lazy"
+          width={event.flyerWidth}
+          height={event.flyerHeight}
+          style={{ display: "block", width: "100%", height: "auto", borderRadius: "14px", marginBottom: "8px" }}
+        />
+        <span>Open full-size flyer</span>
+      </a>
+    );
+  };
+
   const renderEventCard = (event) => {
     const status = event.calculatedStatus;
 
@@ -480,19 +504,21 @@ function App() {
 
           <span
             className={`status-badge ${
-              status === "Upcoming"
+              status !== "Completed"
                 ? "upcoming"
                 : "completed"
             }`}
           >
             {status === "Upcoming"
               ? "● Upcoming"
-              : "✓ Completed"}
+              : status === "Current"
+                ? "● Current notice"
+                : "✓ Completed"}
           </span>
         </div>
 
         {event.priority === "Important" &&
-          status === "Upcoming" && (
+          status !== "Completed" && (
             <div className="important-event">
               ★ IMPORTANT EVENT
             </div>
@@ -531,6 +557,8 @@ function App() {
         <p className="event-description">
           {event.description}
         </p>
+
+        {renderEventFlyer(event)}
 
         {(event.hymns?.length > 0 || event.lessons?.length > 0) && (
           <div className="event-service-details">
@@ -2527,34 +2555,7 @@ function App() {
                 <a href="#hymns" onClick={(event) => { event.preventDefault(); scrollToSection("hymns"); }}>Open hymn library</a>
               </div>
             </section>
-            <div className="shepherd-welcome" aria-label="Welcome from our Shepherd">
-              <figure className="shepherd-welcome-portrait">
-                <img src={shepherdPortrait} width="912" height="1136" alt="VSE Shina Akomolafe, Shepherd in Charge" />
-                <figcaption><strong>VSE Shina Akomolafe</strong><br />Shepherd in Charge</figcaption>
-              </figure>
-              {parishWelcomeAddress.length > 0 ? (
-                <div className="shepherd-welcome-message">
-                  {parishWelcomeAddress.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                </div>
-              ) : (
-                <p className="shepherd-welcome-message">A welcome message from our Shepherd will be shared here soon.</p>
-              )}
-            </div>
-            <div className="parish-welcome">
-              <div>
-                <h1>Welcome to The Light of Jesus Parish</h1>
-                <p>
-                  Your online platform for fellowship, learning,
-                  worship and spiritual growth.
-                </p>
-              </div>
-              <div className="parish-verse">
-                “Let your light so shine before men, that they may see
-                your good works, and glorify your Father which is in heaven.”
-                <strong>Matthew 5:16</strong>
-              </div>
-            </div>
-
+            {nextUpcomingEvent && (
             <div className="next-event-card">
               <div className="small-overline">
                 SPECIAL PROGRAMMES
@@ -2589,6 +2590,10 @@ function App() {
                     </div>
                   </div>
 
+                  <p>{nextUpcomingEvent.description}</p>
+
+                  {renderEventFlyer(nextUpcomingEvent)}
+
                   <button
                     style={buttonStyle}
                     onClick={() =>
@@ -2598,12 +2603,43 @@ function App() {
                     View Event Details →
                   </button>
                 </>
+              ) : null}
+            </div>
+            )}
+            <div className="shepherd-welcome" aria-label="Welcome from our Shepherd">
+              <figure className="shepherd-welcome-portrait">
+                <img src={shepherdPortrait} width="912" height="1136" alt="VSE Shina Akomolafe, Shepherd in Charge" />
+                <figcaption><strong>VSE Shina Akomolafe</strong><br />Shepherd in Charge</figcaption>
+              </figure>
+              {parishWelcomeAddress.length > 0 ? (
+                <div className="shepherd-welcome-message">
+                  {parishWelcomeAddress.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                </div>
               ) : (
-                <p>
-                  Confirmed special services and events will be listed here.
-                </p>
+                <p className="shepherd-welcome-message">A welcome message from our Shepherd will be shared here soon.</p>
               )}
             </div>
+            <div className="parish-welcome">
+              <div>
+                <h1>Welcome to The Light of Jesus Parish</h1>
+                <p>
+                  Your online platform for fellowship, learning,
+                  worship and spiritual growth.
+                </p>
+              </div>
+              <div className="parish-verse">
+                “Let your light so shine before men, that they may see
+                your good works, and glorify your Father which is in heaven.”
+                <strong>Matthew 5:16</strong>
+              </div>
+            </div>
+
+            {!nextUpcomingEvent && (
+              <div className="next-event-card">
+                <div className="small-overline">SPECIAL PROGRAMMES</div>
+                <p>Confirmed special services and events will be listed here.</p>
+              </div>
+            )}
 
             <div className="practice-card">
               <div className="practice-icon">
